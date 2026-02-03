@@ -1,0 +1,73 @@
+# ==============================================================================
+# TERRAFORM VARIABLES - EJEMPLO
+# ==============================================================================
+
+# Scoped policy delegada a Sandboxes
+# IMPORTANTE: aquí va el ID numérico SIN 'accessPolicies/'
+access_policy_id = "YOUR_ACCESS_POLICY_ID"
+
+# Proyecto para billing y quota de las llamadas API
+billing_project_id = "your-project-id"
+
+# ------------------------------------------------------------------------------
+# PROYECTOS A PROTEGER
+# ------------------------------------------------------------------------------
+project_numbers = [
+  "123456789"
+]
+
+# ------------------------------------------------------------------------------
+# SERVICE PERIMETER
+# ------------------------------------------------------------------------------
+
+# Si es true, el perimeter queda en dry-run (no enforcement): registra violaciones en logs.
+perimeter_dry_run_only = true
+
+perimeter_name        = "your_perimeter_name"
+perimeter_description = "Service Perimeter para proyectos - descripción"
+
+# Servicios de GCP a restringir
+# Lista completa: https://cloud.google.com/vpc-service-controls/docs/supported-products
+restricted_services = [
+  "bigquery.googleapis.com",
+  "storage.googleapis.com",
+  "compute.googleapis.com",
+  "container.googleapis.com",
+  "sqladmin.googleapis.com",
+  "dataflow.googleapis.com",
+  "pubsub.googleapis.com"
+]
+
+# ------------------------------------------------------------------------------
+# ACCESS LEVEL (CONTROL DE ACCESO)
+# ------------------------------------------------------------------------------
+access_level_members = []
+access_level_ip_ranges = []
+
+# ------------------------------------------------------------------------------
+# VPC ACCESSIBLE SERVICES (OPCIONAL)
+# ------------------------------------------------------------------------------
+enable_vpc_accessible_services = false
+vpc_accessible_services = [
+  "bigquery.googleapis.com",
+  "storage.googleapis.com",
+  "compute.googleapis.com",
+  "container.googleapis.com",
+  "sqladmin.googleapis.com",
+  "dataflow.googleapis.com",
+  "pubsub.googleapis.com",
+]
+
+# ------------------------------------------------------------------------------
+# RECURSOS COMPARTIDOS (OPCIONAL)
+# ------------------------------------------------------------------------------
+
+shared_resources = {
+  all = []
+}
+
+# ------------------------------------------------------------------------------
+# POLÍTICAS DE INGRESO/EGRESO (AVANZADO - OPCIONAL)
+# ------------------------------------------------------------------------------
+ingress_policies = []
+egress_policies = []
