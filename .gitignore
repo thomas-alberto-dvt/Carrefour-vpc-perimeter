@@ -29,3 +29,6 @@ terraform.rc
 !provider.tf.json
 credentials/
 secrets/
+
+# EXTRA
+gcp
