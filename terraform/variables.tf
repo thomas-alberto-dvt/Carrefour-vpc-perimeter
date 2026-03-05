@@ -66,64 +66,12 @@ variable "ingress_policies" {
   description = "List of ingress policies for the perimeter"
   type        = list(any)
   default     = []
-
-  # example of used fields
-
-  # type = list(object({
-  #   title = string               # optional, human readable title
-  #   from = object({
-  #     identity_type = string       # optional, "ANY_IDENTITY", "ANY_USER_ACCOUNT", "ANY_SERVICE_ACCOUNT"
-  #     identities    = list(string) # optional, ["user:email@domain.com", "serviceAccount:sa@project.iam.gserviceaccount.com"]
-  #     sources = list(object({      # optional
-  #       resource     = string      # optional, "projects/123456"
-  #       access_level = string      # optional, full access level resource name
-  #     }))
-  #   })
-  #   to = object({
-  #     resources = list(string)     # optional, default ["*"]
-  #     roles     = list(string)     # optional, ["roles/bigquery.admin"]
-  #     operations = list(object({   # optional
-  #       service_name = string      # required, "storage.googleapis.com"
-  #       method_selectors = list(object({  # optional
-  #         method     = string      # optional, e.g. "google.storage.objects.create"
-  #         permission = string      # optional, e.g. "storage.objects.create"
-  #       }))
-  #     }))
-  #   })
-  # }))
 }
 
 variable "egress_policies" {
   description = "List of egress policies for the perimeter"
   type        = list(any)
   default     = []
-
-  # example of used fields
-
-  # type = list(object({
-  #   title = string                     # optional, human readable title
-  #   from = object({
-  #     identity_type      = string       # optional, "ANY_IDENTITY", "ANY_USER_ACCOUNT", "ANY_SERVICE_ACCOUNT"
-  #     identities         = list(string) # optional, ["user:email@domain.com"]
-  #     source_restriction = string       # optional, "SOURCE_RESTRICTION_ENABLED" or "SOURCE_RESTRICTION_DISABLED"
-  #     sources = list(object({           # optional
-  #       access_level = string           # optional, full access level resource name
-  #       resource     = string           # optional, "projects/123456"
-  #     }))
-  #   })
-  #   to = object({
-  #     resources          = list(string) # optional, default ["*"], "projects/123456"
-  #     external_resources = list(string) # optional, e.g. ["s3://bucket-name"]
-  #     roles              = list(string) # optional, ["roles/bigquery.admin"]
-  #     operations = list(object({        # optional
-  #       service_name = string           # required, "storage.googleapis.com"
-  #       method_selectors = list(object({  # optional
-  #         method     = string           # optional
-  #         permission = string           # optional
-  #       }))
-  #     }))
-  #   })
-  # }))
 }
 
 ###########################################
@@ -176,36 +124,12 @@ variable "access_level_device_policy" {
   description = "Device policy configuration for the access level"
   type        = map(any)
   default     = {}
-
-  # example of used fields
-
-  # type = object({
-  #   require_screen_lock              = bool         # optional, default false
-  #   allowed_encryption_statuses      = list(string) # optional, "ENCRYPTION_UNSPECIFIED", "UNENCRYPTED", "ENCRYPTED"
-  #   allowed_device_management_levels = list(string) # optional, "MANAGEMENT_UNSPECIFIED", "NONE", "BASIC", "COMPLETE"
-  #   require_admin_approval           = bool         # optional, default false
-  #   require_corp_owned               = bool         # optional, default false
-  #   os_constraints = list(object({                  # optional
-  #     os_type                    = string           # required, "OS_UNSPECIFIED", "DESKTOP_MAC", "DESKTOP_WINDOWS", "DESKTOP_LINUX", "DESKTOP_CHROME_OS", "ANDROID", "IOS"
-  #     minimum_version            = string           # optional
-  #     require_verified_chrome_os = bool             # optional, default false
-  #   }))
-  # })
 }
 
 variable "access_level_vpc_network_sources" {
   description = "List of VPC network sources for the access level condition"
   type        = list(any)
   default     = []
-
-  # example of used fields
-
-  # type = list(object({
-  #   vpc_subnetwork = object({
-  #     network            = string       # required, full network resource name
-  #     vpc_ip_subnetworks = list(string) # optional, CIDR ranges within the VPC
-  #   })
-  # }))
 }
 
 variable "access_level_custom_expression" {
